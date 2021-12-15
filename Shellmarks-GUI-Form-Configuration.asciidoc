@@ -1,0 +1,73 @@
+Shellmarks uses https://toml.io/en/[TOML] to describe its forms. 
+
+=== Global Properties
+
+[cols="1,1,1"]
+|===
+|Property |Type |Description
+
+|title
+|String
+|The form title.  This will be displayed as the dialog title.
+
+|description
+|String
+|Some text describing the script that is displayed at the beginning of your form.  This can be a multi-line string, and can be in either plain text, HTML, or Asciidoc format.  Default is plain text.  For HTML, wrap the string contents in `<html></html>` tags.  For Asciidoc, wrap the string contents in `<asciidoc></asciidoc>` tags.
+
+|===
+
+=== Field Properties
+
+Each field is defined in its own "section" or "table".  A field section may have the following properties.  The section name is treated as the name of the environment variable that is bound to the field.  For example, the following field definition would map to the `${myVar}` environment variable.
+
+[source,bash]
+----
+[myVar]
+----
+
+**Properties**
+
+[cols="1,1,1,1"]
+|===
+|Property | Type | Description | Default
+
+|label
+|String
+|The field label
+|The field name
+
+|type
+|String
+|The type of field.  Supported values include "file", "text", and "checkbox".  More types are planned.
+|"text"
+
+|help
+|String
+|Tooltip text for the field.
+|None
+
+|required
+|boolean
+|Whether the field is required.
+|`false`
+
+|default
+|String
+|The default value for this field
+|None
+
+|===
+
+=== Field Types
+
+The field _type_ property will accept the following values:
+
+file::
+A file input.  This includes a text field and a button to select a file from the file system.  Use this field type when you need to set a variable to the path to a file.
+
+text::
+A text field.  When using this type of field, the associated environment variable will be set to the contents of the text field.
+
+checkbox::
+A checkbox.  When using this type of field, the associated environment variable will set to "1" if the checkbox is checked, and will not be set if the box is unchecked.
+

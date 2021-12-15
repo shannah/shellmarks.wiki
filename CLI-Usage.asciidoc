@@ -87,6 +87,15 @@ shellmarks hello
 
 You can even delete the original _hello.sh_ script since shellmarks has copied it into its scripts directory.
 
+==== Installing Script from URL
+
+You can also install scripts from a URL. E.g.
+
+[source,sh]
+----
+shellmarks -i https://raw.githubusercontent.com/shannah/shellmarks/master/sample-scripts/ipa-util.sh --as=ipa-util
+----
+
 === Listing Installed Scripts
 
 Use the `-l` or `--list` flag to print a list of scripts that have been installed.
@@ -102,15 +111,6 @@ shellmarks -l
 hello
 ipa-tools
 ...etc..
-----
-
-==== Installing Script from URL
-
-You can also install scripts from a URL. E.g.
-
-[source,sh]
-----
-shellmarks -i https://raw.githubusercontent.com/shannah/shellmarks/master/sample-scripts/ipa-util.sh --as=ipa-util
 ----
 
 === Editing a Script

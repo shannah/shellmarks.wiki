@@ -104,6 +104,15 @@ ipa-tools
 ...etc..
 ----
 
+==== Installing Script from URL
+
+You can also install scripts from a URL. E.g.
+
+[source,sh]
+----
+shellmarks -i https://raw.githubusercontent.com/shannah/shellmarks/master/sample-scripts/ipa-util.sh --as=ipa-util
+----
+
 === Editing a Script
 
 Use the `-e` or `--edit` flag to edit a script.  The provided script can either be a path, or the name of a script that has been installed.  This will open the script for editing in the registered application for editing that type of script.

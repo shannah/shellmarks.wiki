@@ -1,1 +1,1 @@
-Welcome to the shellmarks wiki!
+See https://shannah.github.io/shellmarks/manual
